@@ -3,7 +3,9 @@
 **Peiwei Wu and Qian Peng**  
 December 16, 2026
 
-The paper gives a dimension-only integer regularity bound for nullity of the regular periodic set on the collision section and in interior phase space. The bound is independent of the domain, the word and the period. The argument answers Question A.5 of the companion preprint by Peng and Wu (December 15, 2026, doi:10.5281/zenodo.25235033). It does not determine the optimal threshold or settle whether two derivatives suffice.
+Assuming the five formal-optics results of Peng and Wu listed after Theorem 1.1, the paper gives a dimension-only integer regularity bound for nullity of the regular periodic set on the collision section and in interior phase space. The bound is independent of the domain, the word and the period. The argument does not determine the optimal threshold or settle whether two derivatives suffice.
+
+The companion preprint [PW] is the 104-page edition of December 15, 2026 ([doi:10.5281/zenodo.25235033](https://doi.org/10.5281/zenodo.25235033), companion source tag `v2.0.0`, [commit `040c79b`](https://github.com/zxcipo753/ivrii-conjecture-smooth-euclidean-billiards/tree/040c79bbccfa5cb41e6ee86d44c75912117ea722)). The uniform bound answers Question A.5 on p. 102 of that edition.
 
 ## Files
 
