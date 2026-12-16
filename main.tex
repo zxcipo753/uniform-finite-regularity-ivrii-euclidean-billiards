@@ -1,0 +1,1705 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,hmargin=1.13in,top=1.02in,bottom=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{23,62,95}
+\usepackage[unicode,colorlinks,allcolors=inkblue,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Uniform Finite Regularity for Ivrii's Conjecture on Bounded Euclidean Billiards},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Periodic trajectories of Euclidean billiards at finite differentiability}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Freg}{\mathcal F}
+\newcommand{\Lreg}{\mathcal L}
+\newcommand{\jet}{\mathcal J}
+\newcommand{\first}{\mathfrak p}
+\newcommand{\trans}{^{\mathsf T}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\trdeg}{tr.deg}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\SO}{SO}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.35em}
+\setcounter{secnumdepth}{2}
+\widowpenalty=6000
+\clubpenalty=6000
+\raggedbottom
+\allowdisplaybreaks[1]
+
+\title{Uniform Finite Regularity for Ivrii's Conjecture on Bounded Euclidean Billiards}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that in each Euclidean dimension a single finite differentiability
+order of the boundary suffices for the periodic billiard trajectories of
+every period to form a null set. We give an integer bound by a finite tree
+of multi-indices in $d-1$ variables. The argument starts with a return on
+a set of positive measure, rather than an estimate of the order of contact
+of a return map at a point. A transverse regularity lemma separates the
+mirror variables on measurable pieces. We prolong the resulting scalar
+systems separately, without enlarging their common field of constants.
+For a pair of contacts whose positions fail to give local coordinates,
+we recover the last position and tangent plane using only first-order
+data, by the reduced-path theorem of Peng and Wu. This recovers the same
+differentiability bound at each step. Their formal path theorem then
+contradicts positivity of the length of the polygon.
+\end{abstract}
+
+\section{Introduction}
+
+Ivrii's conjecture concerns the dynamical hypothesis on periodic rays
+in the two-term spectral asymptotics of~\cite{Ivrii}. We address the
+measure question for Euclidean billiards, without asserting a spectral
+remainder at the boundary regularity used here.
+
+A regular periodic trajectory has finitely many collisions in a period,
+each transverse, with open flights in the domain and specular reflection
+at the collisions. We consider unit speed. On the interior phase space
+$\Omega\times S^{d-1}$ we use volume times surface measure, and on the
+outgoing collision section we use Liouville measure. In local coordinates
+these give the Lebesgue measure class.
+
+\begin{theorem}\label{thm:main}
+For every $d\ge 2$ there is an explicit positive integer $k(d)$ such that
+for every bounded Euclidean domain $\Omega\subset\R^d$ with $C^{k(d)}$
+boundary, the set of regular periodic billiard trajectories has Lebesgue
+measure zero in phase space. This holds both on the collision section and
+for the interior flow. The integer is independent of the period $q$, the
+domain and the periodic word.
+\end{theorem}
+
+This answers Question~A.5 of Peng and Wu~\cite{PW} affirmatively. Their
+Theorem~A treats smooth tables, and their Theorem~A.1 bounds the order
+of nondegeneracy of a return for fixed $(d,q)$. The distinction here is
+the order of the quantifiers: one chooses the regularity of the table
+\emph{before} choosing the period. We do not obtain a uniform order of
+nondegeneracy at individual periodic states.
+
+\subsection{A dimension-only integer}
+Put $m=d-1$, let $\N$ include zero, and use $|\beta|=\sum_a\beta_a$ on
+$\N^m$. Write $\beta\le_{\rm cw}\gamma$ for componentwise comparison.
+Define
+\[
+ C_m=\max\{2,m\},\qquad s_0=4,\qquad s_{j+1}=C_m s_j.
+\]
+Starting at the empty sequence, list all extensions
+$(\beta_1,\ldots,\beta_l)$ with $|\beta_j|\le s_j$ and with
+$\beta_i\not\le_{\rm cw}\beta_j$ for $i<j$. Stop at the first empty
+level and let $b$ be the last nonempty level. This algorithm terminates:
+an infinite branch would have an infinite subsequence nondecreasing in
+each coordinate, by successive extraction in the $m$ coordinates. A
+finitely branching tree of unbounded depth has an infinite branch, by
+always choosing a child of unbounded remaining depth. Our bound is
+\begin{equation}\label{eq:bound}
+                 N=s_{b+1},\qquad k(d)=N+5 .
+\end{equation}
+No efficiency of this prescription is needed.
+
+\begin{remark}\label{rem:scope}
+The answer to Question~A.5 in~\cite{PW} leaves the optimal finite
+regularity threshold open, in particular whether $C^2$ suffices. There
+is no convexity, analyticity or curvature-sign assumption. Neither the
+components of the boundary nor the multiplicities of visits are constrained.
+\end{remark}
+
+\subsection{Why the period does not enter the bound}
+At a contact, call the position and the tangent plane its \emph{first
+data}. On a positive-measure return set we select contacts successively:
+the new position must give coordinates on phase space together with
+\emph{each} previously selected position. A failure of this test is a
+focusing condition, possibly in just one direction. A determinant then
+makes the position algebraic over the preceding \emph{second} data.
+Simply iterating this observation would cost derivatives at every step.
+
+We instead construct a formal model of a prefix of the word. For the
+selected contacts, a regularity result on transverse measurable sets
+separates errors in differentiation. It allows us to isolate the relations
+within each scalar graph from the relations between graphs. We need only
+prolong one scalar graph at a time; the tree in~\eqref{eq:bound} controls
+the compatibility of its mixed derivatives. We attach the focused
+position by a finite algebraic extension. In the resulting formal model
+we prove that the new \emph{first} data are algebraic over the old
+\emph{first} data. A test with mixed derivatives transfers this conclusion
+back to the measured set. The model can now be discarded: the next
+prefix starts with the same number of derivatives of the original walls.
+Interchanges of reflections are made only in formal models.
+
+\subsection{Formal inputs and conventions}\label{sec:inputs}
+We specify the results used from the companion paper~\cite{PW}. In
+particular, the formal identity obstruction alone is not our only input.
+For a position $P$ and a nonzero normal $n$, the reflection of a direction
+is
+\begin{equation}\label{eq:reflect}
+               v\longmapsto v-2\frac{v\cdot n}{n\cdot n}\,n .
+\end{equation}
+Write $R_P$ for the corresponding \emph{affine} reflection fixing the
+tangent hyperplane at $P$.
+
+\begin{theorem}[Formal path theorem, {\cite[Theorem B]{PW}}]\label{thm:formal}
+Start with all $2m$ parameters of a line near a prescribed oriented line.
+Intersect successively and transversely with a finite list of real formal
+hypersurface graphs, reflecting at each step. The reference lines and
+contacts must agree at the centers of substitution; each occurrence uses
+its own jet. Allow a final fixed Euclidean isometry $X\mapsto OX+t$.
+If the resulting oriented line map is the formal identity, then its
+action vanishes:
+\[
+        \sum_{i=1}^q (u_{i-1}-u_i)\cdot P_i-(Ou_q)\cdot t=0,
+\]
+where $u_{i-1},u_i$ are the incoming and outgoing unit directions at $P_i$.
+Signed flights and coincident marks are allowed.
+\end{theorem}
+
+Theorem~12.1 of~\cite{PW} is the algebraic-path theorem: a regular word
+of real algebraic hypersurface reflections acting identically on oriented
+lines has zero signed length. We use the word and power conventions of
+its proof (\cite[\S 12.1]{PW}), not an application of that theorem to
+nonalgebraic graphs. Theorem~\ref{thm:formal} is the obstruction we use
+for the final word.
+
+\begin{definition}[Incidence and path fields]\label{def:fields}
+In the formal argument we work in the fraction field of the phase series,
+complexified when taking fields of algebraic relations. A mark $A$ on a
+ray $L$ consists of its position and all individual graph jets there.
+In graph coordinates $X$ the entries $f_\beta$ satisfy
+$\dd f_\beta=\sum_a f_{\beta+e_a}\dd X_a$, including the height
+$f_0$. Require transversality and a nonisotropic normal. Write $\jet_A$
+for the field over $\C$ of this position and the individual jets.
+The mirror label is their ideal of polynomial relations, with the rational
+identifications under changes of graph coordinates. A mirror is
+\emph{algebraic} if its position satisfies a nontrivial polynomial over
+$\C$. Its position closure is then a hypersurface, since $X$ has rank $m$.
+
+Let $K_L$ be the rational function field of the unoriented line $L$.
+The incidence field is $K_L\jet_A$. The full field $E_W$ of a path $W$
+is generated by its input line and all its marks, without adjoining unit
+directions. It includes all its lines by~\eqref{eq:reflect}. An empty
+path has just its line field. A mark on $L$ is \emph{free over} a
+differential background $E\supset K_L$ if multiplication gives an injection
+\[
+                    E\otimes_{K_L}(K_L\jet_A)\longrightarrow E\jet_A .
+\]
+\end{definition}
+
+In the ray chart $X=b+az$ the position is determined by its height $y=z$.
+Use axes in which the wall is also a graph. The path fields are stable
+under the coordinate derivatives of any of their rays. Indeed
+$y=f(b+ay)$ gives $\partial_{b_j}y=f_j/(1-\nabla f\cdot a)$ and
+$\partial_{a_j}y=y\partial_{b_j}y$. The graph identities and the
+reflection formula give the other derivatives; changing ray variables
+uses the inverse Jacobian, nonsingular by reversibility. These conventions
+also apply after recentering at the generic point by formal Taylor
+expansion, as in~\cite[\S\S 1.3--1.7, 2.1]{PW}.
+
+\begin{proposition}[Incidence dichotomy and free product]\label{prop:incidence}
+In the preceding setting let $E$ contain $K_L$ and be stable under its
+coordinate derivatives, in the common formal field with constants $\C$.
+If $y$ is algebraic over $E$, then $E\jet_A=E(y)$ is finite over $E$.
+If $y$ is transcendental over $E$, the adjunction is free over $E$.
+A nonalgebraic mirror has transcendental height over its bare line field.
+\end{proposition}
+
+Here we combine the proposition ``Dichotomy for a new impact''
+in~\cite[Proposition 1.2, \S 1.4]{PW} with the tensor injection in
+\cite[\S 1.5]{PW}. For the last assertion, $(X,a)$ are independent
+local parameters by transverse incidence, with intercept $X-ay$.
+Expanding in the direction variables shows that $a$ is algebraically
+independent over the position field. A nonalgebraic position has
+transcendence degree $m+1$, so adjoining the direction gives degree
+$2m+1$, one more than the line field. Conversely an algebraic mirror
+has algebraic intersection with a generic line and its jets follow by
+implicit differentiation at the generic point.
+
+We will state the common-ray and reduced-path inputs where we use them in
+Section~\ref{sec:focal}, including the precise interchanges. We give the
+differential-algebra arguments for Taylor independence and real
+specialization in Section~\ref{sec:taylor}, distinguishing the injectivity
+we need from specialization preserving finitely many signs.
+
+\section{From a return set to measured data}\label{sec:measured}
+
+\subsection{The section and the flow}
+Write $k=k(d)$ and let $\nu$ be the inward unit normal. On the section
+\[
+ \Sigma=\{(P,u)\in\partial\Omega\times S^{d-1}:u\cdot\nu(P)>0\}
+\]
+the measure is $\dd\mu=(u\cdot\nu(P))\,\dd\sigma(P)\,\dd\omega(u)$,
+where the factors are the two surface measures. Let $\tau(P,u)$ be the
+first subsequent boundary time. It is positive and bounded by the
+diameter. On flights ending transversely, it is locally $C^k$ in the
+boundary and direction parameters: use a defining function at the far
+end, transversality at both ends and positive distance of each compact
+middle segment from the closed boundary. This proves persistence of the
+\emph{first} hit without convexity. Reflection uses a $C^{k-1}$ normal.
+Thus the collision map $B$ and its inverse on regular branches are
+$C^{k-1}$, the inverse being obtained by reversal.
+
+For a measurable set $Z$ of regular periodic section states, the map
+\[
+     (P,u,t)\longmapsto(P+tu,u),\qquad 0<t<\tau(P,u),\quad (P,u)\in Z,
+\]
+is one-to-one: follow the line back to its first boundary point. In
+boundary coordinates its absolute spatial Jacobian for fixed $u$ is
+$u\cdot\nu(P)$ times the surface Jacobian, by adjoining the column $u$
+to the tangent columns. The image therefore has measure
+$\int_Z\tau\,\dd\mu$, by change of variables on countably many regular
+charts. For the union of regular periodic section states this image is
+exactly the interior regular periodic set. Positivity of $\tau$ gives
+equivalence of the two null assertions. The same conclusion for variable
+nonzero speeds follows by polar coordinates, since only the time
+parametrization changes.
+
+\subsection{A fixed itinerary}
+Suppose that a regular fixed set of $B^q$ has positive measure. These
+sets are measurable by the local description above. Period one would
+require a positive straight flight from a point to itself, so $q\ge2$.
+We take the $q$ actual reflections of the polygon, without adding a copy
+of the first one. At each cut the oriented line of the flight gives local
+coordinates, by transverse intersection and reversal. We may thus start
+immediately before reflection one and use $s=(a,b)$ in the line chart
+$X=b+az$, retaining the sign of travel separately. The section measure
+has a positive continuous density in this chart.
+
+By a countable cover we can work on a set $S$ of positive finite
+Lebesgue measure in a bounded chart, with fixed graph charts at the
+successive hits. Shrink so that the lengths, absolute normal pairings and
+absolute values of the chart denominators are bounded away from zero.
+All fixed frames can be taken in $\SO(d)\cap\Q^{d\times d}$ and origins
+in $\Q^d$. Indeed the required choices are open, and rational plane
+rotations are dense among plane rotations by the rational parametrization
+of the circle; products give density in $\SO(d)$. In particular no
+transcendental frame constants will need to be transported by the real
+specialization.
+
+In these charts write
+\begin{equation}\label{eq:data}
+ P_i=o_i+O_i(X_i,f_i(X_i)),\qquad
+ z_{i,\beta}=(\partial^\beta f_i)(X_i),\qquad
+ \first_i=(X_i,z_{i,0},(z_{i,e_a})_{a=1}^m).
+\end{equation}
+Thus $\first_i$ is equivalent to the position and tangent hyperplane by
+rational formulas. Data through order $l$ include $X_i$ and the entries
+with $|\beta|\le l$. The phase maps of positions and rays are at least
+$C^{k-1}$. Each $\dd X_i$ has rank $m$: the section at that hit has
+position and incident direction as local coordinates. Repeated visits
+need not use the same axes.
+
+\subsection{Fields on a set of positive measure}\label{sec:germs}
+Fix $\alpha=1/2$ and put $\Freg=C^{2,\alpha}$, $\Lreg=C^{1,\alpha}$,
+locally on open sets. Take an ultrafilter on the Boolean algebra of
+measurable subsets of $S$ modulo null sets. A filter set means a
+representative of a member of this ultrafilter; it has positive measure.
+Identify measurable functions if they agree almost everywhere on a
+filter set. The resulting germs form an ordered field: a nonzero germ
+is nonzero on a filter set, and exactly one sign holds there after
+restriction. Throughout, a piecewise representative may use a countable
+measurable partition of a filter set with representatives on open
+neighborhoods of the pieces. We never require a cell of such a partition
+to be a filter set.
+
+Let $F$ and $L$ be the subfields of piecewise $\Freg$ and $\Lreg$ phase
+functions, respectively. Division is local on nonzero denominators.
+Differentiation maps $F$ into $L$ and $L$ into measurable germs: at a
+density point in a zero set a differentiable function has zero
+differential, since a nonzero differential would exclude a cone of
+positive density. Apply this on common refinements, also to the first
+derivatives. The second partials of elements of $F$ commute.
+
+The field $c=\{f\in F:\dd f=0\}$ need not consist of scalar germs.
+It is real closed. A positive element has a positive square root by
+composition. For a polynomial of odd degree over $c$ choose an irreducible
+factor of odd degree. Its discriminant is nonzero by separability.
+On a filter set its representative has a simple real root at every
+point. The implicit function theorem on the representative pieces and a
+countable subcover give a piecewise $\Freg$ root. Its derivative vanishes
+by the equation. This proves the square-root and odd-degree criteria
+for real closedness.
+
+Read the word in order, selecting $i$ if
+\begin{equation}\label{eq:select}
+                 \rank\dd(X_j,X_i)=2m
+             \quad\text{for every earlier selected }j .
+\end{equation}
+All tests are over the measured field, hence hold pointwise almost
+everywhere on a filter set. The first site is selected. With
+$D_j=c(s,\first_1,\ldots,\first_j)$ and $D_0=c(s)$, the assertion
+to be proved by induction is
+\begin{equation}\label{eq:triangular}
+    \text{if $i$ is unselected, then $\first_i$ is algebraic over $D_{i-1}$.}
+\end{equation}
+The reference to the \emph{preceding} field will be important in
+differentiating the positions.
+
+\subsection{The pencil at a pair of contacts}\label{sec:pencil}
+The following test applies to the measured first differentials, and
+also to formal rays over a real formal fraction field. Use the ray just
+after a mark $A$ and the ray just before a later mark $B$. Write $I$ for
+the intervening reflections and $S_I$ for the differential of their
+ray map, using the first of these rays as independent variable.
+
+\begin{lemma}[Pencil test]\label{lem:pencil}
+If the joint position differential of $A,B$ has rank less than $2m$,
+then the position of $B$ is algebraic over the position of $A$, the two
+bounding rays and the entries of $S_I$. Computing $S_I$ requires at most
+second data of the intervening contacts. The test is unchanged by
+replacing the middle by an equal formal ray map.
+\end{lemma}
+
+\begin{proof}
+The kernel of the position differential is the tangent space to the
+pencil of lines through the contact, by transverse incidence. Thus the
+image by $S_I$ of the pencil at $A$ meets the pencil at $B$ nontrivially
+at the tangent level. Normalize the ray directions and choose orthonormal
+transverse frames, all at most algebraic choices over the real data.
+For a unit direction $u$ choose a base point $O$ on the ray by a fixed
+transverse hyperplane. Use tangent coordinates $(x,v)$, the projection
+of $\delta O$ onto $u^\perp$ and the variation $\delta u$. In these
+coordinates $\dd(u\cdot\dd O)$ pairs displacement and direction by the
+standard skew form: the longitudinal part drops out. Changing $O$ by
+$tu$ changes the primitive by $\dd t$. At a reflection the two primitives
+evaluated at the contact agree, since the jump in direction is normal.
+Consequently $S_I$ preserves the form. Pencils are Lagrangian, as is the
+image of the pencil at $A$.
+
+Write a basis of that image as the columns of
+$\left(\begin{smallmatrix}C\\D\end{smallmatrix}\right)$ in the
+output frame. The pencil through $O+tu$ is $x+tv=0$, so the coordinate
+of $B$ satisfies
+\begin{equation}\label{eq:pencil}
+                       \det(C+tD)=0 .
+\end{equation}
+This polynomial is not identically zero. Indeed $C\trans D=D\trans C$
+and $C\trans C+D\trans D$ is positive definite by full column rank over
+an ordered field. Thus
+$(C\trans-\mathrm i D\trans)(C+\mathrm iD)=C\trans C+D\trans D$ is
+invertible. This proves algebraicity, even at a multiple root. We will
+differentiate separable minimal equations, not~\eqref{eq:pencil}.
+Implicit intersection uses the position and tangent plane; differentiating
+\eqref{eq:reflect} once uses the second graph derivatives. This gives
+the asserted order and proves the last statement by equality of the
+ray differentials.
+\end{proof}
+
+\section{Regularity on a transverse measurable set}\label{sec:transverse}
+
+Here $\Freg=C^{2,\alpha}$ and $\Lreg=C^{1,\alpha}$ may use any fixed
+$0<\alpha<1$. The functions $f_i$ in this section are arbitrary vectors,
+not necessarily mirror heights. Statements on measurable sets are up to
+null sets. A conclusion on pieces means on a countable measurable cover
+up to a null set. It is enough to obtain one positive piece inside every
+positive subset: take a countable union of such pieces of maximal measure
+by approximating the supremum and then pass to a partition.
+
+\begin{lemma}[Transverse regularity]\label{lem:transverse}
+Let $E$ have positive measure in a ball in $\R^{2m}$. Let $X_i$ be
+finitely many $\Freg$ submersions into $\R^m$ such that $(X_i,X_j)$ is
+a local diffeomorphism for $i\ne j$. Suppose $B_i$ are $\Freg$ matrices
+and $g$ an $\Freg$ vector on phase space, and $f_i$ are $\Lreg$ vectors
+on the respective individual spaces. Suppose
+\begin{equation}\label{eq:trans}
+                    \sum_i B_i(s)f_i(X_i(s))=g(s)\quad(s\in E).
+\end{equation}
+On pieces, each $f_i$ can be replaced by an individual $\Freg$ vector
+without changing \emph{any} of the products in~\eqref{eq:trans}.
+More precisely, in coordinates $(x,y)$ with $x=X_i$ there are, on each
+piece, fixed samples $y_{i,a}$ and an individual $\Freg$ matrix $H_i(x)$
+of full row rank $r_i$, formed from rows of $B_i(x,y_{i,a})$, such that
+\[
+ \operatorname{row} B_i(x,y)\subset\operatorname{row} H_i(x),\qquad
+                  H_i(x) f_i(x)\in\Freg
+\]
+in the sense of restriction to the piece's individual coordinates.
+In particular a pointwise nonzero $B_i$ gives a nonempty frame of
+nonzero rows. Rank zero requires no rows.
+\end{lemma}
+
+\begin{proof}
+We start inside an arbitrary positive subset. Localize to bounded charts
+$(x,y)=(X_i,y)$ with compactly contained ranges on which the pair
+coordinate changes are one-to-one and have bounded Jacobians and inverse
+Jacobians. All functions used in the charts have bounded local norms
+after shrinking. In an $i$-chart write $E_x=\{y:(x,y)\in E\}$, suppressing
+the chart index. Integrals in a section use $\dd y$, and sets of
+marginal points $x$ are measured by $\dd x$.
+
+\medskip\noindent\textit{Essential spans and fixed frames.}
+Let $V_i(E,x)$ be the smallest subspace containing the rows of $B_i(x,y)$
+for almost every $y\in E_x$. It is the image of
+$\int_{E_x} B_i\trans B_i\,\dd y$, hence its dimension and the tests
+of membership are measurable. Among positive subsets choose $E_1$
+minimizing the sum over $i$ of the essential suprema of these dimensions
+on non-null sections. This is an integer minimum. Restriction cannot
+increase any summand. It follows that the dimensions are constant, say
+$r_i$, almost everywhere on non-null sections of $E_1$; otherwise
+restriction to the smaller-rank sections at one index lowers the sum.
+
+Before taking any samples, remove from $E_1$ the set of $(x,y)$ for
+which some row of $B_i(x,y)$ lies outside $V_i(E_1,x)$, for any $i$.
+These sets are null by Fubini. We keep the name $E_1$ and the same
+spans at almost every marginal point, since the sections have changed
+only by null sets there. We also discard the exceptional sections in
+the almost-everywhere statements just made.
+
+For almost every such $x$, \emph{every} positive-measure part of its
+section has the same essential span. Indeed, if a part has smaller span,
+one can sample a tuple in that part attaining its span with positive
+product measure. Until the span is attained, a further sample increases
+the rank on a set of positive measure; at most $r_i$ samples suffice,
+allowing the empty tuple for the zero span. For each possible tuple
+length the following test is measurable: all samples belong to the
+section, the stacked rows have rank less than $r_i$, and the set of
+section points with rows in their span has positive measure. Use minors
+and Fubini for the last condition. If a positive measure of $x$ failed
+the assertion, Fubini would give a fixed tuple passing this test on a
+positive measure of sections. Restricting to the rows in its span on
+these sections would lower the corresponding essential supremum.
+
+Now sample full spans. For a.e. phase point of $E_1$, at $x=X_i(s)$
+the tuples $\vec y_i$ satisfying
+\begin{equation}\label{eq:samples}
+ (x,y_{i,a})\in E_1\ \text{for every }a,\qquad
+ \rank\begin{pmatrix}B_i(x,y_{i,1})\\ \vdots\\B_i(x,y_{i,r_i})\end{pmatrix}=r_i
+\end{equation}
+have positive product measure, by the same successive sampling argument,
+padding the tuple if necessary. For $r_i=0$ use the empty tuple.
+Integrate the product of the separate sample measures over phase points.
+Fubini yields fixed tuples working simultaneously on a positive phase
+set. The pruning ensures that the sampled rows span precisely the
+essential span. Choose fixed independent rows and localize at nonzero
+minors. They form $H_i(x)$, of class $\Freg$ because the samples are
+fixed. For positive ranks put
+\[
+       R_i=H_i\trans(H_i H_i\trans)^{-1},\qquad
+       \widetilde f_i=H_i f_i,\qquad \widetilde B_i=B_iR_i .
+\]
+Since $B_iR_iH_i=B_i$ on this set, it suffices to prove individual
+$\Freg$ regularity for $\widetilde f_i$. Drop zero ranks (their products
+are zero) and suppress tildes. If no indices remain the result follows.
+For each remaining $i$ the new $B_i$ have full joint column rank on
+every positive part of almost every non-null section: their essential
+row span is the image of $\operatorname{row}H_i$ by $R_i$. This property
+persists on further restrictions. Shrink again for uniform bounds on
+the new charts and coefficients.
+
+\medskip\noindent\textit{Uniform sections.}
+Call the current set $E$. Choose $c_0>0$ small and repeatedly delete
+sections of volume less than $c_0$, cycling through the indices. In a
+given chart each marginal point removed is charged just once; the
+total phase measure lost is at most $c_0$ times the sum of the bounded
+marginal volumes multiplied by the respective Jacobian bounds. The
+decreasing limit thus has positive measure. By continuity of finite
+measure each surviving non-null section has volume at least $c_0$,
+outside null exceptional sets. Use $E$ for this limit.
+
+We can choose compact marginal sets $U_i$ omitting arbitrarily little
+of the surviving marginals with the following properties. The map
+$x\mapsto\mathbf1_{E_x}$ into $L^1(\dd y)$ is uniformly continuous on
+$U_i$, by measurability and Lusin's theorem. On every $x\in U_i$ the
+equation holds a.e. in the section. There is a common $\lambda>0$ such
+that
+\begin{equation}\label{eq:gram}
+ \int_Y B_i(x,y)\trans B_i(x,y)\,\dd y\ \ge\ \lambda I
+   \qquad(Y\subset E_x,\ |Y|\ge c_0/2).
+\end{equation}
+In fact, for each fixed good $x$ and unit vector $v$, $B_i(x,y)v$ is
+nonzero a.e. in the section by the property of all positive parts. As
+$\delta\downarrow0$ the volume on which $|B_i v|<\delta$ tends to zero
+uniformly in $v$: otherwise take a convergent subsequence of unit vectors
+and use boundedness of $B_i$. A threshold for which this volume is less
+than $c_0/4$ can be chosen measurably by testing a countable dense set of
+unit vectors and halving the threshold. Restricting to a common positive
+threshold with arbitrarily small marginal loss gives~\eqref{eq:gram}
+with $\lambda=\delta^2 c_0/4$.
+
+We may also require, for each $x\in U_i$, that
+\[
+ Y(x)=E_x\cap\{y:X_j(x,y)\in U_j\ \text{for all }j\ne i\}
+                \quad\text{has measure at least }3c_0/4 .
+\]
+Indeed the preimages of points outside the other surviving marginals
+are null within $E_x$ for almost every $x$, a condition imposed before
+choosing the compact sets. For fixed $x$, the change $y\mapsto X_j(x,y)$
+then bounds the further losses by a uniform multiple of the omitted
+marginal volumes. The phase set with all $X_i\in U_i$ still has positive
+measure.
+
+\medskip\noindent\textit{Quadratic approximation.}
+Let $\mathcal P_2$ denote polynomials of degree at most two, with the
+appropriate vector dimension. Put
+\[
+ e(r)=\sup_{i,\,x\in U_i}\ \inf_{p\in\mathcal P_2}
+        \sup_{z\in U_i\cap\overline B(x,r)} |f_i(z)-p(z)| .
+\]
+We claim that for $R\ge1$, $\rho=Rr$ sufficiently small, and fixed
+$C,K$ independent of $R$ (with $K>1$),
+\begin{equation}\label{eq:decay}
+         e(r)\le C\rho^{2+\alpha}
+                 +C\bigl(R^{-3}+o(1)\bigr)e(K\rho).
+\end{equation}
+The $o(1)$ tends uniformly to zero as $\rho\downarrow0$. We prove the
+estimate at $i,x$. By the density theorem the points of $U_j$ at which
+$U_j$ occupies less than half of $B(\cdot,K\rho)$ have total measure
+$o(1)$. For $j\ne i$ discard the $y\in Y(x)$ mapping to those points.
+The pair charts bound this cost uniformly by $o(1)$, leaving a set
+$Y_\rho(x)$ of volume at least $c_0/2$. We have imposed no density rate,
+or even a lower density bound at the target $x$.
+
+On $U_i\cap\overline B(x,r)$ take a basis for the restrictions of the
+scalar quadratic polynomials. Choose as many nodes as its dimension
+maximizing the absolute evaluation determinant. The maximum is nonzero,
+and Cramer's rule expresses evaluation on that space at any test point
+as a sum of nodal evaluations with coefficients bounded in absolute value
+by one. Write $\Delta$ for evaluation at the test point minus this sum.
+It annihilates quadratics and has uniformly bounded norm. A uniform
+bound for $|\Delta f_i|$ gives the same approximation bound, by the
+interpolant with the fixed nodes, component by component. Denote all
+points used, including the test point, by $x_l$.
+
+For $y\in Y_\rho(x)$ set $y'=y+\rho v$ and average with a smooth
+nonnegative probability density $\eta(v)$ supported in $|v|<1$. Call a
+pair $(y,v)$ good if at every $(x_l,y')$ the equation holds in $E$ and
+all other projections belong to the respective $U_j$. The bad pairs
+have $\dd y\,\eta(v)\dd v$ measure $o(1)$ uniformly. For $E$ use
+uniform $L^1$ continuity on $U_i$ and uniform translation continuity on
+the compact family of section indicators, extended by zero. For $U_j$
+compare its indicator at $X_j(x,y)$ and $X_j(x_l,y+\rho v)$. Approximate
+the indicator in $L^1$ by a continuous function of compact support;
+the two errors after composition are uniformly bounded by the pair
+Jacobians, and the continuous difference tends uniformly to zero. The
+number of evaluations is bounded, and exceptional null sets in the
+equation cost zero at each of these good marginal points.
+
+At each center $(x,y)$ and for each $j\ne i$ take a coarse approximant
+$p_j$ to $f_j$ at $Z_0=X_j(x,y)$ on scale $K\rho$, with error at most
+$e(K\rho)+\rho^{2+\alpha}$. Choose $K$ large enough to contain the images
+of all the evaluations and their affine approximations below, using only
+the chart bounds. The choices are measurable in $y$: enumerate polynomials
+with rational coefficients, allowing the indicated positive slack. For
+each polynomial the supremum error over the moving compact intersection
+is upper semicontinuous by a subsequence argument. Put $r_j=f_j-p_j$
+on $U_j$, extended by zero elsewhere. These residuals, with the center
+held fixed, are bounded by the stated error in the relevant ball.
+
+The constant and linear coefficients of $p_j$ at $Z_0$ are bounded,
+and its quadratic coefficients are $O(\rho^{\alpha-1})$. Indeed an
+affine Taylor polynomial gives $e(K\rho)=O(\rho^{1+\alpha})$. Its
+difference from $p_j$ is bounded by this order on at least half the
+ball. On rescaling to the unit ball, the coefficient norm of a quadratic
+is uniformly controlled by its supremum on any subset of half the
+volume. Otherwise a convergent sequence of normalized coefficients
+would give a nonzero limiting polynomial vanishing on a set of positive
+measure, which is impossible.
+
+\medskip\noindent\textit{Averaging the discrepancy.}
+For $i$ itself subtract just its affine Taylor polynomial at $x$.
+On good pairs apply $\Delta$ in the first coordinate to~\eqref{eq:trans}
+at $y'$. The discrepancy of $g$ minus the polynomial contributions is
+$O(\rho^{2+\alpha})$. To see this, expand the coefficients and the maps
+to degree two at $(x,y)$ in the joint increments $(x_l-x,\rho v)$.
+All terms of total degree at most two disappear, the Taylor remainders
+are $O(\rho^{2+\alpha})$, and the cubic cross terms involving quadratic
+coefficients cost at most $O(\rho^3\rho^{\alpha-1})$. Freeze the matrices
+on residuals at $(x,y)$. For $j\ne i$ this costs
+$O(\rho)(e(K\rho)+\rho^{2+\alpha})$; for $i$ the cost is
+$O(\rho r^{1+\alpha})$. The target term left over is exactly
+$B_i(x,y)\Delta f_i$.
+
+Let $w(y)$ be the $\eta$-mass of good $v$ for this $y$, write $B_j$ for
+the frozen matrices and set
+\[
+ G=\int_{Y_\rho(x)}w(y)B_i\trans B_i\,\dd y,\qquad
+ H_j^*(t,y)=\int r_j(X_j(t,y+\rho v))\eta(v)\,\dd v \quad(j\ne i).
+\]
+In $H_j^*$ the polynomial subtracted is the one chosen at $(x,y)$,
+independent of $t$. Multiply by $B_i\trans$ and integrate. Extend only
+the \emph{other} residuals to all pairs, at the cost of their uniform
+bound times $o(1)$. We obtain
+\begin{align}\label{eq:discrepancy}
+ G\Delta f_i={}&-\sum_{j\ne i}\int_{Y_\rho(x)}B_i\trans B_j
+                       \Delta_t H_j^*(t,y)\,\dd y\notag\\
+              &+O(\rho^{2+\alpha})+\bigl(O(\rho)+o(1)\bigr)e(K\rho).
+\end{align}
+Since $\int_{Y_\rho(x)}(1-w)\,\dd y=o(1)$, \eqref{eq:gram} bounds
+$G^{-1}$ uniformly. Keeping $w$ on the left is essential: the affine
+error at the target need not be bounded by the coarse excess.
+
+For $Z(t,y')=X_j(t,y')$, put
+\[
+ W_h(v)=\frac{Z(x+\rho h,y+\rho v)-Z_0}{\rho},\qquad
+ A_h(v)=Z_x(x,y)h+Z_y(x,y)v.
+\]
+For $|h|\le1$ the difference is $O(\rho)$ in $C^1$ on $|v|\le2$.
+The pushes of $\eta$ by $W_h$ and $A_h$ therefore differ in $L^1$ by
+$O(\rho)$. Indeed $Z_y$ has bounded inverse and $A_h^{-1}W_h$ differs
+from the identity by $O(\rho)$ in $C^1$. Cut off this difference outside
+the support within $|v|<2$; the Jacobian formula and the Lipschitz bound
+on $\eta$ give the estimate. For the affine map the density is
+\[
+      \frac{\eta\bigl(Z_y^{-1}(z-Z_x h)\bigr)}{|\det Z_y|} .
+\]
+Its Taylor remainder in $h$ after degree two is $O(|h|^3)$ in $L^1$ by
+the uniform bounds on the first three translated kernel derivatives.
+At $h=(x_l-x)/\rho$ we have $|h|\le R^{-1}$. Testing the densities
+against the \emph{same} bounded function $r_j(Z_0+\rho z)$ at all nodes,
+and using annihilation of quadratics, gives
+\[
+ |\Delta_t H_j^*(t,y)|\le C(R^{-3}+\rho)(e(K\rho)+\rho^{2+\alpha}).
+\]
+No regularity of the residual was used. Substitution in
+\eqref{eq:discrepancy} and interpolation prove~\eqref{eq:decay}.
+
+\medskip\noindent\textit{From approximation to extension.}
+Choose $R$ large so that $CR^{-3}(KR)^{2+\alpha}<1/4$, possible since
+$\alpha<1$, and then $r$ sufficiently small for the scaled $o(1)$ term
+to cost at most $1/4$. Dividing~\eqref{eq:decay} by $r^{2+\alpha}$
+and iterating up to a fixed scale gives $e(r)=O(r^{2+\alpha})$.
+
+Restrict each $U_i$ to a compact subset of arbitrarily small marginal
+loss where the original $U_i$ fills at least half of every sufficiently
+small centered ball, uniformly by the density theorem. At such a center
+take approximants on dyadic balls with error $O(r^{2+\alpha})$.
+Consecutive approximants differ in derivatives of order $l\le2$ at
+the center by $O(r^{2+\alpha-l})$, by the scaled polynomial norm bound
+on the smaller ball. Summing gives a limiting quadratic jet with value
+$f_i$. At two centers distance $r$ apart compare the two jets with an
+approximant on a ball of radius $4r$ about the first. The smaller balls
+of radius comparable to $r$ about either center are contained in it;
+the same norm bound controls the differences in derivatives there by
+$O(r^{2+\alpha-l})$. Translating the quadratic between the centers
+preserves these bounds. These are the Whitney $C^{2,\alpha}$ compatibility
+estimates. The Whitney extension theorem gives individual $\Freg$
+representatives. The retained phase set has positive measure by the
+marginal loss bounds. For the original vectors multiply the extensions
+of $H_i f_i$ by $R_i$, using zero at dropped indices. This preserves
+every product and proves both assertions on pieces.
+\end{proof}
+
+\section{Separating the coefficients of a prefix}\label{sec:separate}
+
+Return to the measured fields of Section~\ref{sec:germs}. Fix a prefix of
+length $p$ for which~\eqref{eq:triangular} holds, and let $\mathcal I$
+be the set of selected occurrences in it. Unless otherwise specified,
+indices of individual fields in this section range over $\mathcal I$.
+
+\subsection{Independent errors in differentiation}
+Write $J_i^0\subset F$ and $L_i\subset L$ for the fields of piecewise
+individual functions of $X_i$ of classes $\Freg$ and $\Lreg$,
+respectively. The partition can be a partition in \emph{phase} space.
+Individual derivatives are well defined on restrictions: if two such
+representatives agree, their phase differentials agree a.e., and
+$\dd X_i$ has full row rank. Choose representatives $e_{i\lambda}\in L_i$
+of a basis of the vector space $L_i/J_i^0$ over $J_i^0$.
+
+\begin{lemma}\label{lem:errors}
+The classes of all $e_{i\lambda}$, for all selected sites together,
+are linearly independent in $L/F$ over $F$.
+\end{lemma}
+
+\begin{proof}
+Group a finite relation by site. It is an equation of the form
+\eqref{eq:trans} with $B_i$ a row of phase coefficients in $F$, the
+individual vectors made up of the corresponding $e_{i\lambda}$, and
+$g\in F$. If some row is nonzero, restrict to a filter set where it
+is pointwise nonzero and the relation and the pair rank tests hold.
+Take a countable common refinement of the representative pieces, further
+localized to pair charts by~\eqref{eq:select}. On each positive piece
+Lemma~\ref{lem:transverse} supplies, up to further countable subdivision,
+a nonzero sampled row of individual $\Freg$ coefficients at that site
+whose combination of the entries is individual $\Freg$. Choose one row
+on each piece and put the rows together piecewise. This gives a row
+over $J_i^0$ which is nonzero as a row of germs, and whose combination
+belongs to $J_i^0$, contradicting the basis choice. This argument also
+covers one site; it uses no countable intersection of filter sets.
+\end{proof}
+
+Put $J_i=cJ_i^0$ inside $F$. For $f\in J_i$ write
+\begin{equation}\label{eq:split}
+ \dd f=\sum_{a=1}^m\left(D_{ia}f+\sum_\lambda e_{i\lambda}
+                                 U_{ia\lambda}f\right)\dd X_{ia} .
+\end{equation}
+All coefficients are in $J_i$ and the sums are finite for each $f$.
+For $J_i^0$ expand the individual derivatives in the basis modulo $J_i^0$;
+then use the chain rule and $\dd c=0$. Lemma~\ref{lem:errors} and the
+rank of $\dd X_i$ give uniqueness, so $D_{ia}$ and $U_{ia\lambda}$ are
+well-defined $c$-derivations. We do \emph{not} assume that the $D_{ia}$
+commute on $J_i$. The entries $z_{i,\beta}$ through order $N+1$ belong
+to $J_i^0$: $k=N+5$ leaves at least four ordinary derivatives on the
+graph entries, more than required for $\Freg$. Through order $N$ their
+$D_{ia}$ derivatives are $z_{i,\beta+e_a}$ and all $U$ terms vanish.
+
+\subsection{The field of second data}
+Let $D=D_p$ and define
+\[
+ T=D(z_{j,\beta}:1\le j\le p,\ |\beta|=2).
+\]
+Every intermediate unoriented ray belongs to $D$, since a point on it
+and a representative direction are obtained rationally by~\eqref{eq:reflect}
+and the fixed coordinate changes. We use phase partials indexed by
+$t=1,\ldots,2m$.
+
+\begin{lemma}\label{lem:low}
+All $\dd X_j$ in the prefix have entries in $T$, and $T$ is algebraic
+over $D$ with the selected second derivatives adjoined. Every phase
+partial of an element of $T$ lies in
+\begin{equation}\label{eq:lowspan}
+       \Span_T\bigl(1, z_{i,\beta}: i\in\mathcal I,\ |\beta|=3\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Process the hits in order. For a ray $O+\tau v$ meeting a graph at $P$
+with normal $n$, solve
+\[
+ \dd P=\dd O+v\,\dd\tau+\tau\,\dd v,\qquad
+ \dd\tau=-\frac{n\cdot(\dd O+\tau\,\dd v)}{n\cdot v}.
+\]
+The scalar $\tau$ is rational in the ray and $P$, and the denominator
+is nonzero. Differentiating the reflected direction uses the change of
+the normal and hence only second data at this hit. Thus the current
+position differential uses only preceding second data and current first
+data. The first differentials of $D_{j-1}$ use only the data through
+order two at the preceding hits.
+
+At an unselected $j$, differentiate a separable minimal equation over
+$D_{j-1}$ for each slope by~\eqref{eq:triangular}. The resulting slope
+differential is known over $D_j$ with the preceding second data. It is
+the Hessian times $\dd X_j$; invert a full minor to obtain the Hessian.
+Induction gives the algebraicity assertion. Finally $\dd D$ has entries
+in $T$, and differentiating a selected second entry uses its third
+entries linearly, with coefficients in $T$. The quotient rule and
+separability for the algebraic extension preserve this linear span.
+\end{proof}
+
+\subsection{Individual coefficient fields}
+Form the subfields of $F$
+\[
+ H=T(J_i:i\in\mathcal I),\qquad G_i=T(J_j:j\in\mathcal I,\ j\ne i).
+\]
+By~\eqref{eq:split} and Lemma~\ref{lem:low} the actual phase partial
+of every $f\in H$ has a unique expansion
+\begin{equation}\label{eq:nabla}
+  \partial_{s_t} f=\nabla_t f+\sum_{i,\lambda} e_{i\lambda}
+                                         V_{ti\lambda}f
+\end{equation}
+with coefficients in $H$. Existence follows on generators and by the
+quotient rule, uniqueness by Lemma~\ref{lem:errors}. All coefficient
+operators are derivations. In particular $V_{ti\lambda}$ kills $G_i$;
+on $J_i$ it is $\sum_a (\partial_{s_t}X_{ia})U_{ia\lambda}$. Also
+\begin{equation}\label{eq:other}
+       \nabla_t G_i\subset \Span_{G_i}(1,z_{i,\beta}:|\beta|=3).
+\end{equation}
+Indeed the other sites' third entries already lie in $G_i$, and the
+quotient rule for its elements divides only by elements of $G_i$.
+
+Choose $b_\nu\in G_i$, including $1$, forming a $J_i$-basis of the
+$J_i$-linear span of $G_i$ in $H$. Let $A_i\subset J_i$ be the field
+over $c$ generated by all coefficients $a_\nu$ in the finite expansions
+\begin{equation}\label{eq:expansion}
+                   g=\sum_\nu a_\nu b_\nu,\qquad g\in G_i .
+\end{equation}
+It contains $J_i\cap G_i$, in particular $X_i$ and the graph entries
+through order two. We do not require $A_i\subset G_i$.
+
+\begin{proposition}[Coefficient separation]\label{prop:separation}
+For all $a,\lambda$ one has
+\begin{equation}\label{eq:coeff}
+ U_{ia\lambda}A_i=0,\qquad
+ D_{ia}A_i\subset A_i(z_{i,\beta}:|\beta|=3).
+\end{equation}
+Put $T_0=T(A_i:i\in\mathcal I)$. For any fields $A_i\subset K_i\subset J_i$
+the multiplication map
+\begin{equation}\label{eq:joint}
+        \bigotimes_{i\in\mathcal I}
+                    (T_0\otimes_{A_i}K_i)\longrightarrow H
+\end{equation}
+is injective, where the outer tensor product is over $T_0$.
+\end{proposition}
+
+\begin{proof}
+First $J_i$ and $A_iG_i$ are linearly disjoint over $A_i$. The
+$A_i$-span of the $b_\nu$ contains $A_i$ and $G_i$ and is an algebra:
+use~\eqref{eq:expansion} for each product $b_\nu b_\mu$. Its fraction
+field is $A_iG_i$. The $b_\nu$ remain independent over $J_i$, so the
+tensor injection for the algebra persists upon localization.
+
+Take a column $w$ of a right inverse over $T$ to $\dd X_i$, so that
+$\dd X_i\,w=e_a$. Contract the phase operators with $w$ \emph{before}
+comparing coefficients, since the entries of $w$ need not lie in $J_i$.
+Applying $\sum_t w_t V_{ti\lambda}$ to~\eqref{eq:expansion} gives
+$0=\sum_\nu (U_{ia\lambda}a_\nu)b_\nu$ because $g,b_\nu\in G_i$.
+These coefficients therefore vanish. With $\nabla_w=\sum_t w_t\nabla_t$
+the remaining comparison reads
+\[
+       \sum_\nu (D_{ia}a_\nu)b_\nu
+            =\nabla_w g-\sum_\nu a_\nu\nabla_w b_\nu .
+\]
+Use~\eqref{eq:other} on the right and reexpand its $G_i$ factors by
+\eqref{eq:expansion}. All coefficients now lie in the field on the
+right of~\eqref{eq:coeff}, inside $J_i$. Compare in the $J_i$-basis
+and use the derivation rules to obtain~\eqref{eq:coeff}.
+
+Finally expand any finite tensor in products of elements of $A_i$-bases
+of the $K_i$. In a relation over $T_0$, the coefficients of the basis
+at one index, after collecting all other factors, belong to $A_iG_i$:
+this field contains $T_0$ and the other $K_j$. Linear disjointness makes
+each such coefficient zero. Repeating at the other indices proves
+\eqref{eq:joint}.
+\end{proof}
+
+\section{Prolongation of one scalar graph}\label{sec:prolong}
+
+Fix $i\in\mathcal I$ and suppress $i$. Write $A=A_i$, $z_\beta=z_{i,\beta}$
+and $\partial_a=D_{ia}$ on the fields
+\[
+                  K_l=A(z_\beta:|\beta|\le l),\qquad 2\le l\le N+1.
+\]
+By~\eqref{eq:coeff}, $\partial_a K_l\subset K_{l+1}$ for $2\le l\le N$,
+and these are actual graph-coordinate derivatives in the sense that
+$\dd f=\sum_a\partial_a f\,\dd X_a$ there. They commute whenever two
+steps are available. Indeed differentiate this last identity in phase
+coordinates and skew the two indices. The second derivatives of $X_a$
+cancel, and independence of the forms $\dd X_a$ gives symmetry of the
+graph second derivatives. This uses only piecewise second differentiation
+and hence also holds for $A$, even though $c$ may contain nonscalar germs.
+
+\subsection{A gap in the minimal leaders}
+Order the multi-indices first by total degree and then lexicographically,
+writing $\prec$ for this order. It is preserved by a common increment.
+Call $\beta$ of order at least three a \emph{leader} if $z_\beta$ is
+algebraic over $A$ and all earlier entries. Within the measured range
+every successor $\beta+e_a$ of a leader is a leader: differentiate a
+separable equation, noting that the coefficients from $A$ differentiate
+into $K_3$ and every earlier index shifts to an earlier index. The
+nonleaders are algebraically independent over $A$, by taking the last
+index in any putative relation.
+
+Minimality among leaders will always mean componentwise minimality.
+For some $0\le j\le b$ no new minimal leader occurs in
+$(s_j,s_{j+1}]$ in total degree. Otherwise taking one from each band
+would give a sequence of length $b+1$ in the defining tree. Put
+\begin{equation}\label{eq:gap}
+   h=s_{j+1},\quad u=s_j,\quad
+   \mathcal D=\bigcup_{\mu}\bigl(\mu+\N^m\bigr),
+\end{equation}
+where $\mu$ runs through the minimal leaders of order at most $h$.
+Each $|\mu|\le u$, and the componentwise maximum $\mu\vee\nu$ of any
+two has order at most $2u\le h$. Also $h\ge mu$. Through $h$, the
+indices in $\mathcal D$ are exactly the leaders. We use only these
+cones from now on, without imposing any new measured relation above $h$.
+
+\begin{lemma}[Scalar prolongation]\label{lem:prolong}
+Retain $K_h$ and adjoin algebraically independent variables $z_\beta$
+for $|\beta|>h$, $\beta\notin\mathcal D$. On this rational function
+field there are commuting derivations extending the prescribed ones on
+$K_{h-1}$, with $\partial_a z_\beta=z_{\beta+e_a}$ for every $\beta$.
+The new entries in $\mathcal D$ are rational in lower and earlier entries.
+In the first new layer, substituting the measured values of its free
+variables recovers all measured first derivatives of $K_h$.
+\end{lemma}
+
+\begin{proof}
+Write $K_l$ also for the constructed fields after the cutoff. Suppose
+entries through $l\ge h$ are present and the derivations are defined
+from $K_{l-1}$ into $K_l$, with commutation through $K_{l-2}$. Process
+indices $\gamma$ of degree $l+1$ in order. A predecessor $\beta=\gamma-e_a$
+in $\mathcal D$ forces a candidate for $z_\gamma$: differentiate a
+separable equation of $z_\beta$ over the earlier field. More explicitly,
+for $p(z_\beta)=0$ the value is
+\[
+                 -\frac{(\partial_a p)(z_\beta)}{p'(z_\beta)},
+\]
+with $\partial_a$ on the coefficients. This requires only shifts of
+earlier entries and the known derivatives on $A$. The separant belongs
+to $K_l$ and is nonzero. When $l>h$ the entry being differentiated is
+already rational over earlier entries. For each fixed $a$, the required
+partial extension is made in the order of the predecessors, since their
+$a$-shifts respect the order. An image can be prescribed arbitrarily at
+a transcendental predecessor and is uniquely determined at an algebraic
+one. Thus the only question is equality of the forced candidates for
+the same $\gamma$.
+
+\medskip\noindent\textit{Step A: a common predecessor.}
+Suppose $a\ne b$ and $\alpha=\gamma-e_a-e_b\in\mathcal D$ (here
+$\alpha$ is a multi-index). Write $F_{\le\delta}$ and $F_{<\delta}$
+for the fields over $A$ generated by entries up to and strictly before
+$\delta$ in the orderly ranking, and put
+\[
+ L_{l+1,<\gamma}=K_l(z_\eta:|\eta|=l+1,\ \eta\prec\gamma).
+\]
+At this stage the partial extensions of $\partial_a$ and $\partial_b$
+are defined on $F_{<\gamma-e_a}$ and $F_{<\gamma-e_b}$, respectively.
+Extend each to include its forcing predecessor by the unique separable
+rule just given, with values still in $L_{l+1,<\gamma}$. Since
+\begin{equation}\label{eq:domains}
+ \partial_b(F_{\le\alpha})\subset F_{\le\gamma-e_a},\qquad
+ \partial_a(F_{\le\alpha})\subset F_{\le\gamma-e_b},
+\end{equation}
+the difference
+\[
+ \partial_a\partial_b-\partial_b\partial_a:
+             F_{\le\alpha}\longrightarrow L_{l+1,<\gamma}
+\]
+is a well-defined derivation: the two cross terms cancel in the
+product rule. The inclusions follow by shifting the ranks and using
+$\partial A\subset K_3$. The derivation vanishes on $F_{<\alpha}$:
+it vanishes on $A$ by the measured commutation, and the mixed shifts
+of earlier entries precede $\gamma$ and are already consistent. It thus
+vanishes on the algebraic entry $z_\alpha$ by separability. Its two
+mixed derivatives are exactly the candidates to be compared.
+
+\medskip\noindent\textit{Step B: connecting two predecessors.}
+For arbitrary forcing predecessors $\gamma-e_a,\gamma-e_b$, choose
+minimal leaders $\mu,\nu$ below them, respectively. Since
+$|\mu\vee\nu|\le h<|\gamma|$, there is an axis $c'$ with
+$\gamma_{c'}>(\mu\vee\nu)_{c'}$. The predecessor $\gamma-e_{c'}$
+is forcing. If $c'\ne a$, then $\gamma-e_{c'}-e_a\ge_{\rm cw}\mu$,
+so Step A compares it with $\gamma-e_a$; if $c'=a$ there is nothing
+to compare. The same argument with $b,\nu$ completes the comparison.
+
+Every $\gamma\in\mathcal D$ in this layer has a forcing predecessor,
+since it lies strictly above a minimal leader. Use its forced value;
+outside the cones use the new independent variable. Nonforcing
+predecessors take the assigned image. The resulting derivations on
+$K_l$ commute on $K_{l-1}$ by the common shifts on generators and
+commutation on $A$. Induction and union give the desired derivations.
+For $l=h$ the same differentiations hold for the measured entries through
+$h+1\le N+1$ and the only required divisions are by nonzero elements
+of $K_h$. Substituting the measured free values therefore gives back
+the measured derivatives on $K_h$, even if these values satisfy extra
+relations. This substitution concerns the formulas for first derivatives,
+not a specialization of an entire rational function field at a pole.
+\end{proof}
+
+\section{A differential field for the prefix}\label{sec:assembly}
+
+Restore the indices and let $h_i,u_i^{\rm cut},\mathcal D_i$ be the
+choices $h,u,\mathcal D$ in~\eqref{eq:gap} for the individual sites.
+The cutoffs need not agree. Form the measured field and its rational
+extension
+\begin{equation}\label{eq:assembly}
+ \begin{split}
+ R&=T_0(K_{i,h_i}:i\in\mathcal I)\subset F,\\
+ R^*&=R(z_{i,\beta}:i\in\mathcal I,\ |\beta|>h_i,\;
+                                      \beta\notin\mathcal D_i).
+ \end{split}
+\end{equation}
+All new variables are jointly independent over $R$. The extension can
+be ordered extending the measured order, for example by ordering
+successive indeterminates as positive infinite elements over each
+preceding field.
+
+\begin{proposition}\label{prop:assembly}
+There are $2m$ commuting phase derivations $\delta_t$ on $R^*$ with
+constant field exactly $c$. They agree with measured differentiation on
+$T_0$, in particular on the positions, slopes and second data of the
+prefix. One may also adjoin a finite list in $F$ algebraic over $T$,
+retaining these properties and agreement on the first derivatives of
+the added entries.
+\end{proposition}
+
+\begin{proof}
+\textit{Assembly.}
+On $T_0$ use measured differentiation. Its values are in $R$ by
+Lemma~\ref{lem:low} and~\eqref{eq:coeff}. On the prolonged field of
+site $i$ prescribe
+\begin{equation}\label{eq:phase}
+          \delta_t f=\sum_a (\partial_{s_t}X_{ia})\partial_{ia} f,
+\end{equation}
+where $\partial_{ia}$ are the commuting graph derivations of
+Lemma~\ref{lem:prolong}. The coefficients are measured entries of $T$.
+These rules agree on $A_i$ by~\eqref{eq:split} and~\eqref{eq:coeff}.
+They therefore define derivations on the tensor product in
+\eqref{eq:joint} with $K_i=K_{i,h_i}$, taking values in $R^*$: apply
+the Leibniz rule on simple products, with agreement on the identified
+scalars. Injectivity and localization give the derivations on $R$ with
+values in $R^*$. The new variables are independent, so~\eqref{eq:phase}
+extends the prescriptions to $R^*$.
+
+On $T$ and the $A_i$ the first two phase derivatives are the measured
+ones: the first derivatives involve at most order three and the next
+ones at most order four, within the range of agreement at every site.
+Thus they commute there. On each prolonged individual field, expanding
+the commutator in~\eqref{eq:phase} gives the graph commutators and
+\[
+      \sum_a (\delta_t\delta_r X_{ia}-\delta_r\delta_t X_{ia})
+                                                        \partial_{ia}f .
+\]
+Both vanish, the latter since $X_i\in T$. The phase derivations therefore
+commute on the whole field. In particular the tangent, incidence and
+reflection equations of the prefix hold with their recorded first
+differentials. This construction does not assert that the higher
+formal entries are derivatives of the walls.
+
+\medskip\noindent\textit{Constants.}
+Each new free index $\beta$ at site $i$ has a free successor. Indeed
+$|\beta|>h_i\ge m u_i^{\rm cut}$, so $\beta_a>u_i^{\rm cut}$ for
+some $a$. No minimal leader, of order at most $u_i^{\rm cut}$, can
+first become dominated when this coordinate is increased. Hence
+$\beta+e_a\notin\mathcal D_i$.
+
+If a common constant $f\in R^*$ depends on a new variable at $i$, take
+the largest such index $\beta$ in the orderly ranking on which it
+genuinely depends as a rational function. Choose $a$ as above and a
+column $w$ over $T$ with $\dd X_i\,w=e_a$. The derivation
+$\sum_t w_t\delta_t$ induces $\partial_{ia}$ on the individual field.
+In its value on $f$ the coefficient of the fresh indeterminate
+$z_{i,\beta+e_a}$ is precisely the nonzero rational partial derivative
+of $f$ in $z_{i,\beta}$. Indeed smaller indices shift earlier, and any
+forced shift uses only earlier entries. Derivatives of $K_{i,h_i}$ use
+at most the first new layer, strictly below this successor. Derivatives
+of $T_0$ lie in $R$, and the remaining individual factors introduce no
+new variable of site $i$, since the phase coefficients lie in $T$.
+Independence of the fresh variable makes the differentiated equation
+impossible. Thus a constant lies in $R$.
+
+For $f\in R$, each derivative can be written using the first new
+layers only, polynomially in their free variables with denominators
+from $R$: differentiate a rational presentation of $f$ and use the
+first-layer formulas of Lemma~\ref{lem:prolong}. If the derivative
+vanishes, substitute the actual free values at all sites. This gives
+zero for the measured derivative of $f$. Hence $f\in c$, and conversely
+$c$ is killed by construction.
+
+\medskip\noindent\textit{Finite extensions.}
+For a finite list in $F$ algebraic over $T$, first adjoin it to $R$
+inside $F$ and then restore the same independent variables. This gives
+an ordered algebraic extension of $R^*$, using an order on the rational
+extensions compatible with the enlarged measured base. By separability
+the derivations extend uniquely, and their commutators remain zero.
+For a constant in the extension, differentiating its monic minimal
+polynomial over $R^*$ gives a polynomial of lower degree vanishing at
+that constant. All coefficients of the minimal polynomial thus belong
+to $c$. Real closedness of $c$ precludes any new real algebraic
+constant. Finally, differentiate the added entries' separable minimal
+equations over $T$; agreement on $T$ forces agreement of their first
+derivatives with the measured ones.
+\end{proof}
+
+\section{Real Taylor models and their constants}\label{sec:taylor}
+
+Let $\mathcal E$ denote the ordered differential field just obtained,
+possibly with the finite extension of Proposition~\ref{prop:assembly}.
+We want real series for finitely many entries and all their derivatives.
+We cannot assume that the entire field $c$ embeds in $\R$.
+
+\begin{lemma}[Injective Taylor model]\label{lem:taylor}
+Let $K\subset\mathcal E$ be the differential field generated over $\Q$
+by finitely many entries, including $s$. Given finitely many strict
+sign tests on nonzero elements of $K$, there is a field embedding
+$\varphi:K\to\R$ preserving those signs. The map
+\begin{equation}\label{eq:taylor}
+ \mathcal T f=\sum_{\beta\in\N^{2m}}\varphi(\delta^\beta f)
+                          \frac{\xi^\beta}{\beta!}
+          \quad (f\in K)
+\end{equation}
+is an injective differential homomorphism into $\R[[\xi_1,\ldots,\xi_{2m}]]$,
+where the derivations on the target are the coordinate partials.
+Moreover $\mathcal T s=\varphi(s)+\xi$.
+\end{lemma}
+
+\begin{proof}
+We use the polynomial localization in the proof of the real specialization
+lemma~\cite[Lemma A.2, \S A.2]{PW}. Its statement alone only requires
+a homomorphism, not injectivity. We include the argument and the extra
+choice giving injection.
+
+Write $g_1,\ldots,g_r$ for the generators and
+$B=\Q[\delta^\beta g_i:i,\beta]$. Order the entries by
+$(|\beta|,\beta,i)$ lexicographically. If an entry is algebraic over
+the earlier field, choose a polynomial equation over the earlier ring
+with nonzero separant $S$ at that entry. Applying any positive derivative
+increment $\gamma$ to the equation gives $S\delta^{\beta+\gamma}g_i$
+as a polynomial in strictly earlier entries than this shift: the only
+terms attaining its rank put all derivatives on a single occurrence of
+the entry. Thus the dependent indices for each $i$ are upward closed
+and have finitely many minimal elements, by the subsequence argument of
+Section~1. Choose equations only for those minimal entries. For an order
+$b_0$ including them, their coefficients and separants, and numerators
+and denominators of all sign tests, let $B_0$ be the ring through that
+order localized at the product $S_*$ of the chosen separants (empty
+product $1$). In increasing rank the differentiated equations give
+\[
+ B[1/S_*]=B_0[\text{independent entries of order greater than }b_0].
+\]
+This is a polynomial ring: the last independent entry in any proposed
+relation would be algebraic over its predecessors.
+
+The fraction field of $B_0$ is finite separable over $\Q(t_1,\ldots,t_l)$
+for a finite transcendence basis $t$. Take a primitive element $\theta$.
+Write the generators of $B_0$ and the tests rationally in $(t,\theta)$.
+The minimal equation for $\theta$, nonvanishing of its separant and of
+all required denominators, and the strict tests hold in a real closure
+of $\mathcal E$. After clearing denominators these finite conditions
+have a solution in $\R$ by real closed field transfer. Near that
+solution the simple real root continues on an open ball in the $t$
+variables and the strict conditions persist. Choose algebraically
+independent real $t$ there, avoiding countably many rational polynomial
+zero sets. Irreducibility of the minimal polynomial is preserved by the
+resulting rational function field isomorphism, so the chosen root gives
+an embedding of $\Frac B_0$. For an empty basis simply use the real
+root supplied by transfer. Send the remaining countably many independent
+entries to algebraically independent reals over this countable image.
+This embeds $K=\Frac B$ with the required signs.
+
+The product rule and commutation prove~\eqref{eq:taylor} is a differential
+homomorphism; its constant coefficient is the injection $\varphi$.
+In particular every nonzero denominator maps to a unit. The assertion
+on $s$ follows from $\delta_t s_r=\mathbf1_{t=r}$.
+\end{proof}
+
+\begin{lemma}[Transfer of dependence]\label{lem:rank}
+For finite tuples in $K$, transcendence degrees over $c$ in $\mathcal E$
+agree with those of their Taylor images over $\R$ in the formal fraction
+field. In particular, for finite tuples $u,v$ in $K$,
+\[
+   u\text{ is algebraic over }c(v)
+   \quad\Longleftrightarrow\quad
+   \mathcal T u\text{ is algebraic over }\R(\mathcal T v).
+\]
+\end{lemma}
+
+\begin{proof}
+Use the Taylor independence argument of~\cite[Lemma 1.4, \S 1.6]{PW}.
+For $g_1,\ldots,g_r\in K$ let $M(g_1,\ldots,g_r)$ be the matrix with
+rows $(\delta^\beta g_j)_j$ for all $\beta$, including zero. Then
+\begin{equation}\label{eq:rank}
+ \dim_c\Span_c(g_1,\ldots,g_r)=\rank_K M(g_1,\ldots,g_r).
+\end{equation}
+Indeed a $c$-relation gives a column relation over $\mathcal E$, hence
+dependence over $K$ by the minors, even if the given coefficients do
+not lie in $K$. Conversely normalize a minimal-support $K$-relation
+between columns to have one coefficient $1$. Differentiate each row
+and subtract the corresponding shifted row. The new relation loses the
+normalized column, so minimality forces every differentiated coefficient
+to vanish. The normalized coefficients lie in $K\cap c\subset c$.
+Applying the two implications to sublists gives~\eqref{eq:rank}.
+
+The matrix of the series is its image under $\mathcal T$, so all finite
+minor tests are preserved. The constants of the real formal fraction
+field are precisely $\R$, for instance by embedding it differentially
+in an iterated Laurent series field and comparing exponents successively.
+The same argument there gives the rank over real constants, and works
+also with complex coefficients. Applying it to finite lists of monomials
+detects algebraic independence of every subtuple, thus the transcendence
+degree of every finite tuple. For each component $u_i$ use specifically
+\[
+                 \trdeg_c c(v,u_i)=\trdeg_c c(v).
+\]
+This equality is equivalent to relative algebraicity and is preserved
+in both directions. It avoids transferring a putative polynomial
+relation all of whose coefficients might vanish on $v$.
+\end{proof}
+
+\subsection{From differential entries to actual formal mirrors}\label{sec:realize}
+Take the first data of each occurrence, the successive rays and all
+other entries needed in an application among the finite generators.
+Incidence, tangency, and the reflection laws are identities in
+$\mathcal E$, so~\eqref{eq:taylor} makes them identities of series to
+all orders. The axes and origins are rational. Choose the finitely many
+strict signs needed at the center, including signs of flight lengths
+when present. Nonzero minors of the position maps and transverse
+pairings remain nonzero at the center by injectivity.
+
+For each occurrence complete the $m$ series $X_a-X_a(0)$ to a formal
+coordinate system by an invertible minor. In those coordinates
+$\dd z_0=\sum_a z_{e_a}\dd X_a$ says that the height is independent of
+the other $m$ variables and that the recorded slope is its gradient.
+This produces an individual real formal graph at the specified contact.
+Transversality and formal implicit uniqueness recover exactly the
+recorded intersection on varying the incoming line. Thus the entries
+give the full $2m$-parameter optical family, with independent choices
+of germs at repeated visits, not just a collection of jets at a single
+phase point. No closing hypothesis is needed for this step.
+
+\section{Focal recovery in formal optics}\label{sec:focal}
+
+We now work solely with the real formal families of
+Section~\ref{sec:inputs}. The symbols $\jet_A$ and $E_W$ refer to the
+\emph{full} formal fields of Definition~\ref{def:fields}, not measured
+fields. In contrast, let
+\[
+       \Lambda(W)=\C(\text{all rays of }W,\ \first_P:P\text{ a mark of }W)
+\]
+use just first data and unoriented rays, including the bounding rays.
+For a power it includes all constituent contacts. We work at the generic
+center in the original formal fraction field. Thus a nonzero denominator
+there suffices; transported marks need not be evaluated at exceptional
+points of the original real chart.
+
+\begin{theorem}[First data at a focal contact]\label{thm:focal}
+In a full real formal family let marks $A,B$ be separated by a word $I$
+of transverse reflections. If their joint position differential has rank
+less than $2m$, then the position and slope of $B$ are algebraic over
+the real constants, the line after $A$, and the first data of $A$ and
+the intervening contacts. The endpoint marks need not have distinct
+mirror labels.
+\end{theorem}
+
+\subsection{The permitted word operations}\label{sec:operations}
+We record the precise parts of the formal theory we use. The operations
+are those of~\cite[\S\S 2.2--2.3, 9.3, 9.6, 12.1, 13.4, 18.1]{PW}.
+They have the following content.
+
+\begin{itemize}
+\item Move affine hyperplanes to a final fixed isometry, conjugating
+later mirrors. The nonlinear letters are single nonquadrics, including
+nonalgebraic marks, and nonzero powers of a single quadric. On the
+ordered-point cover of a quadric an immediate return to the same
+marked contact cancels, and the other choice continues the power.
+A nonzero power counts as one letter; its full field over a bounding
+line is the quadratic intersection field. The actual ordered contacts
+are retained. The choice of ordering accommodates reversal.
+\item Interchange adjacent \emph{distinct} labels only by the reversible
+transports of~\cite[Proposition 2.3, \S\S 9.3, 9.6]{PW}: the symmetry
+interchanges and the confocal quadric interchanges, including the conic
+case of~\cite[\S 13.4]{PW}. For clarity, the symmetry criterion at
+independent generic jets, with contact $P$ supplying the flat $F_P$
+of constant tangent hyperplane and the other mark at $Q$ with normal
+$n_Q$, is
+\[
+                n_Q\in\operatorname{dir} F_P+\C(Q-P),
+\]
+or the condition with the names exchanged. Here $F_P$ is the affine
+flat through $P$ in the kernel directions of the shape operator at the
+generic point. The cited results give rational, invertible transports
+of marked choices and full jets, preserving regularity, labels, the
+bounding ray map and action. In particular the original full field over
+the bounding rays is unchanged. Across a fixed marked choice the
+transport of the other choice is bijective. Powers are moved one
+constituent at a time; inverse transports preserve the distinction
+between immediate reversal and continuation.
+\item Cancel identical consecutive marks and merge adjacent powers
+of the same quadric, dropping a zero power. A word is \emph{reduced}
+if no sequence of allowed interchanges permits one of these reductions.
+Whenever possible perform a reduction after finitely many interchanges;
+the number of letters falls, so a reduced word is reached. Each interval
+of every allowed ordering of a reduced word is reduced. No uniqueness
+of a reduced representative is needed.
+\end{itemize}
+
+We will use the following two results from~\cite{PW}, with common
+constants $\C$.
+
+\begin{lemma}[Common ray, {\cite[Lemma 4.1, \S 4.1]{PW}}]\label{lem:common}
+Let two transverse marks on the same line have heights separately
+transcendental over a differential field containing the line coordinates,
+in a differential overfield with the same constants. Then either the
+heights agree, or each remains transcendental after adjoining the
+entire incidence of the other to that field.
+\end{lemma}
+
+\begin{theorem}[Reduced paths, {\cite[Theorem 18.1(1), \S 18.1]{PW}}]\label{thm:reduced}
+At either end of a reduced path, a nonalgebraic end contact is free over
+the full field of the remaining path on the shared line, with transcendental
+position on that line. No closing condition is imposed.
+\end{theorem}
+
+This is assertion~1 only of the reduced-path theorem. In particular we
+will not infer that an arbitrary dependence of two marks classifies a
+ray map, nor assume that a word with the two endpoints added is reduced.
+
+\subsection{First data under an interchange}\label{sec:transport}
+We need an order observation beyond the full-field invariance. In a
+symmetry interchange the mark supplying the flat moves along that flat
+with its tangent hyperplane unchanged. Its new position is the intersection
+of the new incident line with that \emph{hyperplane}, since the flat is
+contained in it and the transported incidence is transverse. The other
+position and its tangent hyperplane are taken by the affine tangent
+reflection at the flat. These are precisely the transports of
+\cite[Proposition 2.3 and \S 9.3]{PW}. Thus there is no need to compute
+the kernel of the shape operator to find the new first data. This
+observation computes the change once it is allowed; it does not test the
+symmetry hypothesis using only first data.
+
+For confocal interchanges the quadratic equations are over the constants.
+Successive intersections are algebraic, the ordered choices are those
+transported in~\cite[\S 9.6]{PW}, and the normals come from the quadratic
+equations. This includes the planar case. Grouping or merging powers
+uses the same ordered cover. Deletion and conjugation introduce no higher
+jets. Consequently the first data after reduction are algebraic over
+the old first data and rays. Under interchanges alone this holds in both
+directions.
+
+There is a stronger fact for an end interchange $A_0M\mapsto M'A'$ with
+$A_0$ nonalgebraic. We must invert the transport of $A_0$ using the
+\emph{original} choice $M$, not the transported choice $M'$. Such an
+interchange is a symmetry interchange. Denote the original incident and
+departing rays of the block $M$ by $L_{\rm in},L_{\rm out}$, so that
+$A_0$ marks $L_{\rm in}$ and $A'$ marks $L_{\rm out}$. Write $H_P$
+for the affine tangent hyperplane at a point $P$.
+
+\begin{lemma}[Transport over the original block]\label{lem:transport}
+The first data of $A_0$ and $A'$ are mutually rational over the original
+first data and rays of $M$. This also holds when $M$ is an ordered
+quadric power.
+\end{lemma}
+
+\begin{proof}
+For the power write $M=Q^n$ with the order of traversal chosen so that
+$n$ counts its constituents. Denote their original positions by
+$P_1,\ldots,P_n$ and the successive original rays by
+$L_0=L_{\rm in},L_1,\ldots,L_n=L_{\rm out}$. The same formulas with
+$n=1$ cover a single letter, including a nonquadric.
+
+\medskip\noindent\textit{Case I: the crossed label supplies the flats.}
+When $Q$ supplies the flats, the constituent at $P_j$ moves in its flat
+with $H_{P_j}$ unchanged. The passing mark and its tangent hyperplane
+are acted on by $R_{P_j}$. After this elementary interchange the passing
+mark is on $L_j$: the ray leaving the pair is unchanged. Thus the
+intermediate rays on which the passing mark travels are the original
+rays of $Q^n$, and the as yet uncrossed suffix retains the original
+choices. The forward action on the position and hyperplane is
+$R_{P_n}\cdots R_{P_1}$ and the inverse is
+\[
+                           R_{P_1}\cdots R_{P_n} .
+\]
+Every reflection here is computed at an original contact.
+
+\medskip\noindent\textit{Case II: $A_0$ supplies the flat.}
+In this case write $Q$ for the \emph{point} of $A_0$ and $Q'$ for the
+point of $A'$. The passing mark moves in its flat $F_Q\subset H_Q$.
+Its hyperplane is invariant in the elementary interchange and hence
+across all $n$ constituents. At each step the transported point is the
+intersection of the original ray $L_j$ with $H_Q$. In particular
+\[
+ Q'=L_{\rm out}\cap H_Q,\qquad H_{Q'}=H_Q,\qquad
+ Q=L_{\rm in}\cap H_{Q'} .
+\]
+The forward intersections are transverse by the interchange theorem;
+the inverse denominator is nonzero by the original $A_0$ incidence.
+Neither direction uses data of $M'$.
+\end{proof}
+
+\subsection{Dependence at two free ends}
+For a mark $A$ on a given line let $y_A$ denote its height in any
+admissible chart. Changing this parameter is rational over the line
+coordinates. Two tuples are \emph{mutually algebraic over} a field if
+each is algebraic over the field with the other adjoined.
+
+\begin{lemma}\label{lem:twoends}
+Let $V$ be reduced. Suppose $A_0,B$ are nonalgebraic marks on the
+initial and final rays of $V$, separately free with transcendental
+heights over $E_V$, and $y_B$ algebraic over $E_V\jet_{A_0}$. Then
+$\first_{A_0}$ and $\first_B$ are mutually algebraic over $\Lambda(V)$.
+\end{lemma}
+
+\begin{proof}
+First note the symmetric full-field statement
+\begin{equation}\label{eq:bothends}
+   E_V\jet_{A_0}\jet_B\ \text{is finite over both }
+                       E_V\jet_{A_0}\ \text{and } E_V\jet_B .
+\end{equation}
+Finiteness over the first follows from Proposition~\ref{prop:incidence}.
+If $y_{A_0}$ were transcendental after adjoining $B$, the incidences
+would join freely in that order and hence in reverse order as well.
+Indeed, for the two incidence fields tensor each over its own line field
+with $E_V$ and tensor the results over $E_V$. Separate freeness followed
+by freeness of the second adjunction gives injectivity of multiplication
+on this product, by embedding the first product in its fraction field.
+By associativity and localization at the nonzero elements of the other
+one-end product, this gives the reverse injection
+\cite[\S 1.5]{PW}. Since $y_B$ is transcendental over its bare ray,
+this contradicts dependence. The dichotomy gives~\eqref{eq:bothends}.
+
+We induct on the number of letters of $V$. If it is empty, the marks
+are on the same ray. Lemma~\ref{lem:common} forces equality of the
+positions. Their tangent hyperplanes agree by differentiating the
+positions and using rank $m$. This proves the assertion in that case.
+
+Let $V$ be nonempty. Regard the end marks as reflections by adding
+their outside reflected rays; this gives a regular formal word by
+reversibility. The word $A_0 V B$ is not reduced: otherwise
+Theorem~\ref{thm:reduced} at $B$ contradicts~\eqref{eq:bothends}.
+Follow a finite sequence of interchanges leading to a reduction, up
+to but not including the first operation involving an endpoint.
+Such an operation must occur since $V$ is reduced. All preceding
+operations are internal interchanges. They preserve $E_V$ and its
+bounding rays, keep the middle reduced by reversibility, and change
+$\Lambda(V)$ only up to mutual algebraicity by Section~\ref{sec:transport}.
+No endpoint can now cancel: equality with a neighboring position would
+put its height in $E_V$. Nor can it merge as a power, since neither
+endpoint is algebraic. Hence the first endpoint operation is an
+\emph{interchange}.
+
+By~\eqref{eq:bothends} we can reverse the path and exchange the roles
+of the endpoints if needed. Denote the moving end by $A_0$ and the
+current middle by $V=MU$, and put $G=E_U$. Thus $E_V=G\jet_M$, with
+all constituents included for a power. If $M$ is algebraic this is a
+finite extension. If $M$ is nonalgebraic, it is free over $G$ by
+Theorem~\ref{thm:reduced} applied to $V$. It is then free even over
+$G\jet_B$: $B$ is free over $G\jet_M$ and hence over $G$, so the same
+tensor and localization argument gives freeness in the other order.
+
+After the interchange the order is $M'A'U B$. The mark $A'$ is on the
+original ray between $M$ and $U$. Its position belongs to
+$E_V\jet_{A_0}$ by the rational transport, and is algebraic over
+$E_V\jet_B$ by~\eqref{eq:bothends}. Yet $y_{A'}$ is transcendental
+over $E_V$: otherwise its first data would be algebraic there by
+Proposition~\ref{prop:incidence}, and the inverse of
+Lemma~\ref{lem:transport} over the \emph{old} $M$ would give algebraicity
+of $y_{A_0}$ over $E_V$. Thus $A'$ is free over $E_V$ and over $G$.
+
+We claim that $y_{A'}$ is algebraic over $G\jet_B$. This follows already
+if $M$ is algebraic. Otherwise, if $y_{A'}$ were transcendental there,
+$M$ and $A'$ would have separately transcendental heights over $G\jet_B$
+on that very same ray. This background contains its line field and is
+differential in the ray coordinates by reversal along $U$ and incidence
+at $B$. All fields are in the original formal fraction field with the
+same constants. But $y_{A'}$ is algebraic over $G\jet_B\jet_M$, so
+Lemma~\ref{lem:common} would identify the two marks. Equality of their
+positions as functions forces equality of all graph jets by the rank
+$m$ coordinate change and successive differentiation. This is impossible
+because the interchanged labels are distinct and transport preserves
+them. The claim follows.
+
+Thus $A',B$ are separately free over $G$ and dependent together.
+Applying the symmetric argument of~\eqref{eq:bothends} again permits
+induction on the shorter reduced $U$. Their first data are mutually
+algebraic over $\Lambda(U)\subset\Lambda(V)$. By
+Lemma~\ref{lem:transport} the first data of $A_0$ and $A'$ are mutually
+algebraic over $\Lambda(V)$. Transitivity gives the conclusion for $V$,
+and also for its order before the internal interchanges. This is why
+both directions of the induction statement were required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:focal}]
+Move the hyperplanes in $I$ to a final fixed isometry and reduce the
+middle as in Section~\ref{sec:operations}, calling the resulting word
+$W$. Absorb the final isometry into the coordinates of $B$ by its
+inverse. This does not change the rank test or the algebraicity sought.
+The reduced first data and rays are algebraic over the old ones. The
+ray map is unchanged in these coordinates, and its differential has
+entries in the full field $E_W$, using at most second entries and
+rational ray charts. Normalizations and transverse frames in the pencil
+test cost at most algebraic extensions. Applying Lemma~\ref{lem:pencil}
+\emph{after} the reduction therefore gives
+\begin{equation}\label{eq:middledep}
+                    y_B\text{ algebraic over }E_W\jet_A .
+\end{equation}
+If $B$ is algebraic as a mirror, intersection with the generic last
+ray and implicit differentiation of the hypersurface equation already
+give its first data. Suppose henceforth that $B$ is nonalgebraic.
+
+If $y_B$ is algebraic over $E_W$, choose the shortest suffix of $W$
+over whose full field it is algebraic. This suffix is nonempty since
+$y_B$ is transcendental over its bare ray. Write it as $A_0 V$. Its
+first letter is nonalgebraic, for an algebraic letter would add only
+a finite extension and contradict minimality. It is free over $E_V$
+by Theorem~\ref{thm:reduced}, since the suffix is reduced. By minimality
+and Proposition~\ref{prop:incidence}, $B$ is separately free over $E_V$.
+Now Lemma~\ref{lem:twoends} applies; $\first_{A_0}$ is already among
+the reduced first data.
+
+If instead $y_B$ is transcendental over $E_W$, put $V=W$ and $A_0=A$.
+Then $y_A$ must be transcendental over $E_W$: a finite adjunction in
+\eqref{eq:middledep} would contradict the assumption. Hence both ends
+are nonalgebraic and separately free over $E_V$, and
+Lemma~\ref{lem:twoends} again gives the conclusion, now with the original
+first data of $A$. In both cases the intervening rays are rational in
+the first input line and first data. Transitivity through the reduction
+gives the asserted algebraicity over complex constants. For the real
+entries the complex constant extension has degree at most two over the
+corresponding real field, so the conclusion holds over real constants.
+\end{proof}
+
+\section{Induction and closure}\label{sec:closure}
+
+\subsection{Restoring the first-data hypothesis}
+We prove~\eqref{eq:triangular} for every prefix in the measured field.
+The empty prefix uses just the input line. Suppose the assertion holds
+through occurrence $p$. If the next contact satisfies~\eqref{eq:select},
+select it; no new algebraicity assertion is needed. Otherwise let $A$
+be an earlier selected contact conflicting with the new one $B$, and
+let $I$ be the original word strictly between them.
+
+The ray just before $B$ belongs to $D_p$, and the differential $S_I$ of
+the intervening ray map has entries in $T$ for this prefix, by the
+intersection and reflection calculation in Lemma~\ref{lem:low}. All
+ray cuts give equivalent rank tests by reversibility. In the measured
+field the pencil test, Lemma~\ref{lem:pencil}, makes the position $P_B$
+algebraic over $T$. No derivative of the reflection at $B$ has been
+used. Apply Proposition~\ref{prop:assembly} to the prefix and include
+the finite algebraic extension by the entries of $P_B$. Their first
+phase derivatives agree with the measured ones. In particular the new
+graph coordinates $X_B$ have rank $m$. For the new height $z_{B,0}$
+solve
+\[
+      \dd z_{B,0}=\sum_a z_{B,e_a}\,\dd X_{Ba}
+\]
+on an invertible minor. The solution belongs to the differential field
+and is the measured slope by uniqueness. The full tangent identity and
+the rank defect at the pair $A,B$ thus hold there.
+
+Take the Taylor model of Section~\ref{sec:taylor}, including the first
+data through $B$ and the rays. The original rank defect persists as a
+series identity. Section~\ref{sec:realize} gives the formal mirrors with
+the recorded first data, so Theorem~\ref{thm:focal} makes the Taylor
+image of $\first_B$ algebraic over the real constants and the images
+of $s,\first_1,\ldots,\first_p$. By Lemma~\ref{lem:rank}, the same
+relative algebraicity holds over $c$ for the original entries. Those
+entries are in the measured base extension inside $F$, so this says
+exactly that $\first_B$ is algebraic over $D_p$ there. This proves the
+induction step. In particular we retain no higher-order data of the
+auxiliary model. Each new step uses the measured table again with the
+same bound~\eqref{eq:bound}.
+
+\subsection{An oriented formal return}
+Build the differential field once more, now for the entire prefix of
+length $q$. Adjoin in the measured field the normalization of the initial
+direction, using the sign of its last coordinate in the oriented chart.
+This is at most a quadratic extension over $T$, so
+Proposition~\ref{prop:assembly} applies. Propagate the unit vectors by
+\eqref{eq:reflect}. Write $u_0$ for the incoming direction at $P_1$
+and $u_i$ for the outgoing direction at $P_i$. The equality of the
+last and initial oriented lines holds on the return set, hence in the
+field. More explicitly, with $P_{q+1}=P_1$ set
+\[
+                \ell_i=(P_{i+1}-P_i)\cdot u_i .
+\]
+The exact measured identities and signs are
+\begin{equation}\label{eq:polygon}
+ \begin{gathered}
+ u_i\cdot u_i=1,\qquad u_q=u_0,\qquad
+ P_{i+1}-P_i=\ell_i u_i,\qquad \ell_i>0,\\
+ (u_{i-1}-u_i)\cdot\dd P_i=0,\qquad |u_{i-1}-u_i|^2>0
+                         \quad(1\le i\le q).
+ \end{gathered}
+\end{equation}
+The input line equations in its chart also hold, and $\dd s$ is the
+identity in phase coordinates. Include the positions, unit vectors,
+first data and lengths among the finite Taylor generators. Retain all
+strict signs in~\eqref{eq:polygon} and the initial orientation sign at
+the center. The identities now hold as formal identities, not just to
+bounded order.
+
+\begin{remark}[Finite truncations]\label{rem:finite}
+There is also a direct interpretation before real Taylor specialization.
+For any fixed $j$ use the iterated phase derivatives divided by factorials
+through order $j$ as polynomial coefficients. The unit, ray and chord
+identities hold through degree $j$ and the normal identities through
+degree $j-1$ by Leibniz, as in the finite test of~\cite[\S A.1]{PW}.
+All constant terms and position first differentials are measured ones.
+With unit normalization in the measured base, these finitely many
+coefficients are rational expressions in finitely many independent
+variables over that base. Assign real values to the variables avoiding
+the zeros of the finitely many denominator polynomials. This is possible
+over any infinite subfield, by induction in the variables. The center
+tests are unchanged. The finitely many required equalities and strict
+conditions now hold simultaneously on a filter set. This is a statement
+for each fixed truncation, not differentiability of the walls to all
+orders or a countable intersection assertion. The all-order model in
+the proof uses Lemma~\ref{lem:taylor} instead.
+\end{remark}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+By Section~\ref{sec:realize} these formal series start with all independent
+line parameters and perform the prescribed transverse reflections on
+real formal graphs. The final line is the initial one as an oriented
+line by~\eqref{eq:polygon}. At the center the action with the identity
+final isometry is
+\[
+ \sum_{i=1}^q(u_{i-1}-u_i)\cdot P_i
+   =\sum_{i=1}^q u_i\cdot(P_{i+1}-P_i)
+   =\sum_{i=1}^q |P_{i+1}-P_i|>0 .
+\]
+This contradicts Theorem~\ref{thm:formal}. Thus the regular fixed set
+of every positive iterate has measure zero. Their countable union is
+null, and the flow assertion follows from Section~\ref{sec:measured}.
+\end{proof}
+
+\section{Regularity and the scope of the argument}
+
+\begin{remark}[The second variation at $C^2$]
+The obstruction to lowering the threshold is visible in the stationary
+length equations. Write $P_i=p_i(X_i)$ and let $u_i,\ell_i$ be the chord
+directions and lengths. At a density point of a return set the derivative
+of the zero gradient of cyclic length gives the length Hessian applied
+to the stacked $\dd X_i$ equal to zero. In a phase direction $v$ put
+$h_i=\dd X_i\,v$, $w_i=\dd p_i\,h_i$. Pairing with the same variation
+gives
+\[
+ \sum_i\frac{|\operatorname{proj}_{u_i^\perp}(w_{i+1}-w_i)|^2}{\ell_i}
+ +\sum_i (u_{i-1}-u_i)\cdot \dd^2 p_i[h_i,h_i]=0 .
+\]
+Indeed the Hessian of the norm at $\ell_i u_i$ is the transverse
+projection divided by $\ell_i$, and the change of the endpoint charts
+gives the second sum. At $C^2$ the latter shape fields can be merely
+continuous and the position differentials are not fixed coefficients.
+This identity gives no license to differentiate those shape fields.
+Our argument needs the additional initial derivatives for
+\eqref{eq:split} and the measured layers in Section~\ref{sec:prolong}.
+It neither excludes partial focusing pointwise nor performs a change
+of mirror along a flat on a rough measurable set.
+\end{remark}
+
+\section{Verification}
+The standalone script \texttt{verify.py} checks finite examples using
+only integers and exact rational arithmetic. For $m=1,2,3$ and cutoff
+$u=4$ it enumerates targets of degree $\max(2,m)u+1$ and candidate
+leaders of degrees $3$ through $u$. It checks preservation of dominance
+under the chosen free successor, the bound on pairwise joins and the
+connecting predecessor of Step B. The respective numbers of leader pairs
+tested, counted with targets and allowing repetitions, are $3$, $230$
+and $13\,551$.
+
+In a two-direction mirror model a unit flight followed by reflection
+of curvature $\kappa$ has matrix
+\[
+ M_\kappa=\begin{pmatrix}1&1\\-2\kappa&1-2\kappa\end{pmatrix}.
+\]
+The script checks $M_1^2=M_{1/2}^3=-I$ and both twelfth powers equal
+to $I$. After two flights the pencil blocks are
+$C=\operatorname{diag}(0,1)$ and $D=-I$, giving the focal polynomial
+$(-t)(1-t)$. Thus an identity linearized return need not exclude
+partial focusing at an intermediate cut. For a cubic pullback
+$T(X+aY)$ with $X,Y\in\R^2$, the four monomials of the binary
+cubic $T$ have disjoint supports after expansion, distinguished by total
+degree in each pair $(X_j,Y_j)$. Within each support, grouping by total
+$Y$-degree and removing nonzero binomial factors gives the column
+$(1,a,a^2,a^3)^{\mathsf T}$. Exact elimination gives rank $16$ for slopes
+$(0,1,-1,1/2)$ and $12$ for $(0,1,-1,1)$. These are checks on models
+and finite combinatorics only. No computation is a premise of
+Theorem~\ref{thm:main}.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{PW}
+\raggedright
+
+\bibitem[Iv]{Ivrii}
+V.~Ya. Ivrii,
+\emph{Second term of the spectral asymptotic expansion of the Laplace--Beltrami operator on manifolds with boundary},
+Funct. Anal. Appl. \textbf{14} (1980), no.~2, 98--106.
+\href{https://doi.org/10.1007/BF01086550}{doi:10.1007/BF01086550}.
+
+\bibitem[PW]{PW}
+Q.~Peng and P.~Wu,
+\emph{Finite-Order Nondegeneracy and Measure-Zero Periodic Trajectories for Smooth Euclidean Billiards},
+preprint, December 15, 2026.
+\href{https://doi.org/10.5281/zenodo.25235033}{doi:10.5281/zenodo.25235033}.
+
+\end{thebibliography}
+\end{document}

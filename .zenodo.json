@@ -1,0 +1,28 @@
+{
+  "title": "Uniform Finite Regularity for Ivrii's Conjecture on Bounded Euclidean Billiards",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-16",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "We prove that in each Euclidean dimension d >= 2 there exists an explicit positive integer k(d), depending only on d and independent of the period, the domain, and the periodic word, such that for every bounded Euclidean domain with C^{k(d)} boundary the set of regular periodic billiard trajectories has Lebesgue measure zero in phase space (both on the collision section and for the interior flow). This affirmatively resolves Question A.5 of Peng and Wu (2026). The proof combines a transverse regularity bootstrap separating mirror variables on measurable pieces, independent prolongation of scalar differential systems without enlarging their common field of constants, a first-order focal recovery theorem for degenerate contact pairs via the reduced-path theorem, and the formal path obstruction of Peng and Wu.",
+  "keywords": [
+    "Ivrii conjecture",
+    "Euclidean billiards",
+    "periodic billiard trajectories",
+    "finite regularity",
+    "formal optics"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng"
+}
