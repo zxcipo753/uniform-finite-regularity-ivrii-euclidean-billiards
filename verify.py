@@ -47,7 +47,7 @@ def pullback_rank(slopes):
 distinct = (0, 1, -1, Rational(1, 2))
 repeated = (0, 1, -1, 1)
 assert pullback_rank(distinct) == 16 and pullback_rank(repeated) == 12
-print('m=2, r=3, four slopes: rank 16 distinct, 12 repeated; kernel T1=-T3')
+print('m=2, r=3, four slopes: rank 16 distinct, 12 repeated')
 
 
 def indices(dimension, order):
@@ -93,3 +93,55 @@ def check_layer(dimension, cutoff):
 
 for dimension in (1, 2, 3):
     print(f'm={dimension}, cutoff=4: {check_layer(dimension, 4)} leader-pair checks passed')
+
+
+def block_test():
+    """All degree-four leader sets and all later sets consistent with closure."""
+    def subsets(n):
+        for mask in range(1 << n):
+            yield frozenset(i for i in range(n) if mask & (1 << i))
+
+    def check_cone(sites, degree):
+        if not sites:
+            return
+        left, right = min(sites), max(sites)
+        assert len(sites) == right - left + 1
+        for t in range(1, 7):
+            current = set(range(left, right + t + 1))
+            previous = set(range(left, right + t))
+            for x in range(degree + t + 1):
+                if x not in current:
+                    successor = x if x < left else x + 1
+                    assert not left <= successor <= right + t + 1
+                elif t >= 2 and x - 1 in previous and x in previous:
+                    assert left <= x - 1 <= right + t - 2
+
+    first = list(subsets(5))
+    for sites in first:
+        if len(sites) <= 1:
+            check_cone(sites, 4)
+    frontier = {s for s in first if len(s) >= 2}
+    stopped = 0
+    for degree in range(4, 7):
+        further = set()
+        options = list(subsets(degree + 2))
+        for sites in frontier:
+            shadow = sites | {x + 1 for x in sites}
+            for later in options:
+                if not shadow <= later:
+                    continue
+                if len(later) == len(sites) + 1:
+                    assert later == shadow
+                    check_cone(sites, degree)
+                    stopped += 1
+                else:
+                    assert len(later) >= len(sites) + 2
+                    further.add(later)
+        frontier = further
+    assert frontier == {frozenset(range(8))}
+    check_cone(next(iter(frontier)), 7)
+    return stopped
+
+
+print('Two graph variables:', block_test(),
+      'distinct stopping transitions at 4-6; remaining layer 7 full')

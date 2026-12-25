@@ -2,27 +2,28 @@
   "title": "Uniform Finite Regularity for Ivrii's Conjecture on Bounded Euclidean Billiards",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.1.0",
-  "publication_date": "2026-12-16",
+  "version": "2.0.0",
+  "publication_date": "2026-12-25",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
   "creators": [
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
     },
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485"
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
     }
   ],
-  "description": "We prove that in each Euclidean dimension d >= 2 there exists an explicit positive integer k(d), depending only on d and independent of the period, the domain, and the periodic word, such that for every bounded Euclidean domain with C^{k(d)} boundary the set of regular periodic billiard trajectories has Lebesgue measure zero in phase space (both on the collision section and for the interior flow). This affirmatively resolves Question A.5 of Peng and Wu (2026). The proof combines a transverse regularity bootstrap separating mirror variables on measurable pieces, independent prolongation of scalar differential systems without enlarging their common field of constants, a first-order focal recovery theorem for degenerate contact pairs via the reduced-path theorem, and the formal path obstruction of Peng and Wu.",
+  "description": "<p>Assuming five explicit formal-optics results on bounded Euclidean billiards, for each dimension d &ge; 2 we establish an explicit integer k(d) such that every bounded Euclidean domain with C<sup>k(d)</sup> boundary has a Liouville-null set of regular periodic billiard states, simultaneously across all periods on both the collision section and the interior unit phase space.</p><p><strong>Expanded December 25, 2026:</strong> sharpens the planar sufficient boundary regularity from C<sup>4101</sup> all the way down to C<sup>2</sup> (covering every bounded convex planar domain at transverse contacts with unique support), proves a C<sup>8</sup> sufficient threshold in three dimensions, establishes an arbitrary-dimension C<sup>2</sup> no-focusing return measure-zero theorem, and adds a transverse product independence theorem, rough-boundary strengthenings, and higher-dimensional continuation-obstruction examples. The conditional reduction core from the earlier version is formalized in the companion Lean 4 archive (IvriiFiniteRegQA5_P0Fixed_V3_4k_verified.tar.gz); the expanded theorems are proved analytically with companion verification script verify.py.</p>",
   "keywords": [
     "Ivrii conjecture",
     "Euclidean billiards",
     "periodic billiard trajectories",
     "finite regularity",
     "formal optics"
-  ],
-  "license": "cc-by-4.0",
-  "access_right": "open",
-  "language": "eng"
+  ]
 }
